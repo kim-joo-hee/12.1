@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>빨간 열매를 모으는 여우</title>
+	
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+
+	<style>
+		@keyframes twinkle {
+			0%, 100% {
+				transform: scale(1);       /* 원래 크기 */
+				filter: brightness(100%);  /* 원래 밝기 */
+			}
+			50% {
+				transform: scale(1.15);    /* 1.15배 커짐 */
+				filter: brightness(150%);  /* 150% 밝아짐 (더 빛나는 효과) */
+			}
+		}
+
+
+		@keyframes fall-and-roll {
+    0% { /* 시작 지점 */
+        transform: translateY(0) rotate(0deg); /* 원래 위치에서 시작 */
+        opacity: 0; /* 처음에는 투명하게 시작 */
+    }
+    20% { /* 살짝 나타나며 준비 */
+        opacity: 1;
+    }
+    80% { /* 거의 다 떨어졌을 때 */
+        transform: translateY(190px) rotate(270deg); /* 90px 떨어지면서 회전 */
+        opacity: 1;
+        animation-timing-function: ease-in; /* 떨어지는 동안 가속 */
+    }
+    100% { /* 착지 지점 */
+        transform: translateY(210px) rotate(360deg); /* 최종 100px 떨어짐, 한 바퀴 회전 */
+        opacity: 1;
+        animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275); /* 착지할 때 살짝 튕기는 효과 */
+    }
+}
+		@keyframes rotate-only-reverse {
+    0% { 
+        transform: rotate(0deg); 
+    }
+    100% { 
+        transform: rotate(-360deg); /* 마이너스 값으로 반대 방향 회전 */
+    }
+}
+		@keyframes rotate-only {
+    /* 0% (애니메이션 시작): 회전 각도 0도 */
+    0% { 
+        transform: rotate(0deg); 
+    }
+    /* 100% (애니메이션 종료): 회전 각도 360도 (한 바퀴) */
+    100% { 
+        transform: rotate(360deg); 
+    }
+}
+
+		/* 기본 초기화 */
+		body, h1, p { margin: 0; padding: 0; }
+		
+		/* 폰트 불러오기 */
+		@font-face {
+            font-family: 'SchoolSafetyRoundedSmile';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-R.woff2') format('woff2');
+            font-weight: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'SchoolSafetyRoundedSmile';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-B.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+		/* 텍스트 스타일 */
+        p {
+			font-family: 'Noto Serif KR', serif;
+			color: white;
+			text-align: center;
+			word-break: keep-all;
+			width: 396px;
+			line-height: 27px;
+		}
+
+		h1, h2 {
+			font-family: 'SchoolSafetyRoundedSmile', sans-serif;
+			color: white;
+			text-align: center;
+			word-break: keep-all;
+		}
+
+		h1 {
+			font-size: 5rem;
+			margin-bottom: 10px;
+			position: absolute;
+			top: -301px;
+			left: 455px;
+		}
+
+		h2 {
+			font-size: 2.5rem;
+			font-weight: normal;
+			position: absolute;
+			top: -406px;
+			left: 650px;
+		}
+		h3 {
+			font-size: 3.5rem;
+			font-weight: normal;
+			position: absolute;
+			
+			font-family: 'SchoolSafetyRoundedSmile', sans-serif;
+			color: black;
+			text-align: center;
+			word-break: keep-all;
+		}
+
+		/* 배경 설정 */
+		header.a1 {
+			background-image: url('a1.png'); 
+			background-size: cover; 
+			background-position: center; 
+			background-repeat: no-repeat;
+			height: 1076px; 
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.b1 {
+			background-image: url('b1.png'); 
+			background-size: cover; 
+			background-position: center; 
+			background-repeat: no-repeat;
+			height: 1076px; 
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+            position: relative; /* absolute 자식들을 위해 필요 */
+		}
+		.c1 {
+			background-image: url('c1.png'); 
+			background-size: cover; 
+			background-position: center; 
+			background-repeat: no-repeat;
+			height: 1076px; 
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+            position: relative; /* absolute 자식들을 위해 필요 */
+		}
+		.d1 {
+			background-image: url('d1.png'); 
+			background-size: cover; 
+			background-position: center; 
+			background-repeat: no-repeat;
+			height: 165px; 
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+            position: relative; /* absolute 자식들을 위해 필요 */
+		}
+		.e1 {
+			background-image: url('e1.png'); 
+			background-size: cover; 
+			background-position: center; 
+			background-repeat: no-repeat;
+			top: 400px;
+			height: 1812px; 
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+            position: relative; /* absolute 자식들을 위해 필요 */
+		}
+		.f1 {
+			background-image: url('f1.png'); 
+			background-size: cover; 
+			background-position: center; 
+			background-repeat: no-repeat;
+			top: 1391px;
+			height: 1754px; 
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+            position: relative; /* absolute 자식들을 위해 필요 */
+		}
+
+		.wrap {
+			width: 100%;
+			max-width: 100%;
+			margin: auto;
+			/* background: rgba(0,0,0,0.5); 디버깅용 배경 제거 */
+			position: relative; 
+		}
+
+		img {
+			max-width: 100%;
+			height: auto;
+		}
+        
+        /* ▼▼▼ 발자국 애니메이션 코드 시작 ▼▼▼ */
+        
+        @keyframes walk-animation {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .footprint {
+            opacity: 0; /* 시작할 때 안 보이게 */
+            animation: walk-animation 4s infinite; /* 4초 주기로 반복 */
+        }
+
+        /* nth-of-type을 사용해 순서대로 딜레이 적용 */
+        .footprint:nth-of-type(1) { animation-delay: 0s; }
+        .footprint:nth-of-type(2) { animation-delay: 1s; }
+        .footprint:nth-of-type(3) { animation-delay: 2s; }
+        .footprint:nth-of-type(4) { animation-delay: 3s; }
+
+        /* ▲▲▲ 발자국 애니메이션 코드 끝 ▲▲▲ */
+
+	</style>
+</head>
+<body>
+
+	<header class="a1">
+		<div class="wrap">
+			<h1>
+				<span style="color: red;">빨간 열매를</span> 모으는 여우
+			</h1>
+			
+			<h2>
+				당신의 열매를 찾아가는 여정
+			</h2>
+
+			<img src="a22.png" style="height: 182px; position: absolute; top: 395px;">	
+		</div>
+	</header>
+
+	<section class="b1">
+		<div class="wrap">
+			<p style="position: absolute; top:-229px; left: 700px;">
+                옛날, 숲 속에는 여우들이 모여 사는 마을이 있었어요. 그 숲에는 빨간 열매가 아주 귀하게 열리기 때문에 누구나 봄이 오면 붉은 열매를 찾아 여기저기 뛰어 다녔어요.
+            </p>
+			<p style="position: absolute; top:224px; left: 645px;">
+		        그중에서도 가장 부지런한 여우가 있었어요. 그 여우는 아침 일찍 일어나 남들보다 먼저 열매를 따러 갔어요. 
+            </p>
+
+            <img src="b2.png" class="footprint" style="position: absolute; top:-530px; left: 800px;">
+            <img src="b2.png" class="footprint" style="position: absolute; top:-360px; left: 900px;">
+            <img src="b2.png" class="footprint" style="position: absolute; top:-100px; left: 800px;">
+            <img src="b2.png" class="footprint" style="position: absolute; top:90px; left: 900px;">
+		</div>
+	</section>
+	<section class="c1">
+		<div class="wrap">
+			<h3 style="top:-69px; left: 300px;">
+               “빨간 열매는 귀해. 많이 모아서 동굴에 숨겨 놓을거야!”
+            </h3>
+            <img src="c2.png" style="position: absolute; top:-1532px; left: -4px; height:1715px; width:auto;"
+                >
+                <img src="c3.png" style="position: absolute; top:-1600px; left: 500px; height:1900px; width:auto;"
+                >
+                <img src="c4.png" style="position: absolute; top:-1221px; left: 982px; height:323px; width:auto;
+    /* 기존 apple-subtle-roll 관련 설정 제거 (혹시 있다면) */
+    /* 여기서 애니메이션 추가 */
+    animation: fall-and-roll 2s infinite; /* 2초 동안 진행, 최종 상태 유지 */
+">
+                <img src="c5.png" style="height: 182px; 
+                position: absolute; 
+                top: 359px;
+                width: 100%;">
+			
+
+            
+		</div>
+	</section>
+
+	
+	<section class="d1">
+		<div class="wrap">
+			<p style="position: absolute; top:157px; left: 650px; color: black;">
+여우는 하루 종일 뛰어다니며 열매를 모았어요. 작은 굴 속에는 반짝이는 붉은 열매가 점점 쌓였죠 밤이 되면 여우는 그 열매들을 바라보며 뿌듯해했어요.            </p>
+
+         
+               <img src="d2.png" style="height: 534px; position: absolute; top: 11px;
+               left: 21px;
+              animation: rotate-only-reverse 4s linear infinite;
+               ">
+              <img src="d3.png" style="height: 354px; position: absolute; top: -227px; left: 300px; 
+    /* 여기서부터 애니메이션 추가 */
+    animation: rotate-only 4s linear infinite; 
+">
+</section>
+	<section class="e1">
+		<div class="wrap">
+			
+    
+                <img src="e2.png" style="height: 182px; 
+                position: absolute; 
+                top: -911px;
+                width: 100%;">
+
+                <img src="e3.png" style="height: 399px; 
+                 position: absolute; 
+                 top: -360px; 
+                 left: 700px;
+                 animation: twinkle 2s infinite ease-in-out;">
+                 <img src="e4.png" style="height: 182px; 
+                position: absolute; 
+                top: 750px;
+                width: 100%;">
+			
+
+			
+
+            
+		</div>
+	</section>
+
+	</section>
+	<section class="f1">
+		<div class="wrap">
+			<img src="f2.png" style="height: 534px; position: absolute; top: -1578px;
+               left: 380px;
+            
+               ">
+         <img src="f3.png" style="height: 430px; position: absolute; top: -1916px; left: 300px; ">
+         <img src="f4.png" style="height: 287px; position: absolute; top: -1606px; left: 250px; ">
+         <img src="f5.png" style="height: 110px; position: absolute; top: -1411px; left: 390px; ">
+         <img src="f6.png" style="height: 292px; position: absolute; top: -1502px; left: 1150px; ">
+         <img src="f7.png" style="height: 292px; position: absolute; top: -1502px; left: 1150px; ">
+
+
+    
+              
+			
+
+            
+		</div>
+	</section>
+			
+
+            
+		</div>
+	</section>
+</body>
+</html>
